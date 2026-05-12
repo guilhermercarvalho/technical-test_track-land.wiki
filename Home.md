@@ -32,3 +32,5 @@ Simular uma entrevista técnica real utilizando o domínio de negócio da Track 
 - ❌ **Front‑end Vue 3 + Vuetify 3** ainda não implementado (planejamento completo existe no Grupo 9).
 
 > As páginas da Wiki detalham cada um dos **9 grupos de especificações** que guiaram a implementação, permitindo que qualquer pessoa entenda o que foi feito, o que está pendente e as decisões tomadas.
+
+**Próximo ⏭️:** [Motivação da Proposta](Motivacao-da-Proposta)

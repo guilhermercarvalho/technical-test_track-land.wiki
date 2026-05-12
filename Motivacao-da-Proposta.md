@@ -57,3 +57,5 @@ Este projeto não é apenas um exercício técnico. Ele prova que eu consigo:
 - **Comunicar decisões técnicas** de forma clara, tanto para desenvolvedores quanto para stakeholders.
 
 A página de avaliação crítica detalha os pontos fortes e as áreas de melhoria, sempre com honestidade e base em evidências.
+
+**⏮️ Anterior:** [Home](Home) | **Próximo ⏭️:** [Arquitetura e Tecnologias](Arquitetura-e-Tecnologias)

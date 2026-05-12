@@ -37,3 +37,18 @@ CRIADA ──alocar()──► ALOCADA
 - JWT (passport, `AuthGuard`), `clienteId` extraído do token (ignora corpo).
 - Rate limiting global com Redis, Helmet, CORS restritivo.
 - Endpoints documentados no Swagger (`/api`).
+
+### Especificações
+
+- [Grupo 1 - Fundação do Projeto](spec/Grupo-1-Fundacaodo-Projeto)
+- [Grupo 2 - Domínio e Casos de Uso](spec/Grupo-2-Dominio-e-Casos-de-Uso-Core)
+- [Grupo 3 - Mensageria com RabbitMQ](spec/Grupo-3-Mensageria-com-RabbitMQ)
+- [Grupo 4 - Ciclo de Vida Completo da O.S.](spec/Grupo-4-Ciclo-de-Vida-Completo-da-OS)
+- [Grupo 5 - API e Contratos](spec/Grupo-5-API-e-Contratos)
+- [Grupo 6 - Observabilidade](spec/Grupo-6-Observabilidade)
+- [Grupo 7 - Testes e Simulacao](spec/Grupo-7-Testes-e-Simulacao)
+- [Grupo 8 - Infraestrutura e Deploy](spec/Grupo-8-Infraestrutura-e-Deploy)
+- [Grupo 9 - Aplicacao Frontend](spec/Grupo-9-Aplicacao-Frontend)
+
+
+**⏮️ Anterior:** [Motivação da Proposta](Motivacao-da-Proposta) | **Próximo ⏭️:** [Perguntas para Entrevista](Perguntas-para-Entrevista)

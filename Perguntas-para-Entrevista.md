@@ -14,3 +14,5 @@
 
 5. **Estratégia de deploy e escalabilidade:**
    *“Seus testes de carga simulam alta demanda. Como você escalaria o microsserviço na AWS (ECS) para manter a latência baixa e ao mesmo tempo garantir a consistência do Outbox com múltiplas instâncias?”*
+
+**⏮️ Anterior:** [Arquitetura e Tecnologias](Arquitetura-e-Tecnologias)
