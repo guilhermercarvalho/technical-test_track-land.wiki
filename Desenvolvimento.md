@@ -156,7 +156,8 @@ Autentique em `POST /v1/auth/login` e use **Authorize** com o token. Há também
 3. Se houver integração, publique/consuma evento com `EventPublisher` +
    `IdempotencyService`.
 4. Adicione/atualize testes unitários.
-5. Rode `pnpm lint && pnpm build && pnpm test`.
+5. Rode `pnpm lint && pnpm build && pnpm test`; para runtime, `pnpm test:integration`,
+   `pnpm test:pact` e `pnpm e2e`.
 6. Atualize a documentação (`docs/` e/ou Swagger).
 7. Abra PR (ver [`../CONTRIBUTING.md`](Contribuindo)).
 
