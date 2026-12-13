@@ -40,8 +40,8 @@ NOTHING RETURNING` no mesmo `EntityManager` do efeito. Para a mesma OS, advisory
 lock evita reservas duplicadas.
 
 **Consequências:** efeitos não duplicam; DLQ/reconciliação cobrem falhas.
-Alternativa futura: outbox transacional para eliminar a janela entre commit e
-publish.
+A janela entre commit e publish foi eliminada pelo outbox transacional
+(ADR-010).
 
 ## ADR-005 — Reserva concorrente com locks
 
