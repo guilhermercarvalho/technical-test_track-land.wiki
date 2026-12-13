@@ -16,14 +16,28 @@ flowchart LR
   P -->|scrape /metrics| ES
   G[Grafana] --> P
   K6[k6] -.->|remote write| P
+  OS -.->|OTLP| OT[OTel Collector]
+  ES -.->|OTLP| OT
+  OT --> TP[(Tempo)]
+  OS -.->|logs| LK[(Loki)]
+  ES -.->|logs| LK
+  P --> AM[Alertmanager]
 ```
+
+## Observabilidade
+
+- **Métricas**: prom-client em `/metrics`; Prometheus faz scrape a cada 10s.
+- **Traces**: OTel SDK → collector OTLP → Tempo; correlação via `x-request-id`.
+- **Logs**: stdout dos containers → Promtail → Loki.
+- **Visualização**: Grafana (Prometheus, Loki e Tempo).
+- **Alertas**: Prometheus → Alertmanager; regras de SLO e fila/DLQ.
 
 ## Fronteiras
 
 | Serviço | Dono dos dados | Expõe | Consome |
 | --- | --- | --- | --- |
-| `ms-ordem-servico` | `users`, `ordens_servico`, `message_idempotency` | API HTTP autenticada | `estoque.reservado`, `estoque.indisponivel` |
-| `ms-estoque` | `dispositivos`, `reservas`, `perfil_dispositivo`, `message_idempotency` | API HTTP de consulta/administração | `ordem.criada`, `ordem.cancelada` |
+| `ms-ordem-servico` | `users`, `refresh_tokens`, `ordens_servico`, `outbox_messages`, `audit_logs`, `http_idempotency`, `message_idempotency` | API HTTP autenticada (`/v1`) | `estoque.reservado`, `estoque.indisponivel` |
+| `ms-estoque` | `dispositivos`, `reservas`, `perfil_dispositivo`, `outbox_messages`, `audit_logs`, `message_idempotency` | API HTTP de consulta/administração (`/v1`) | `ordem.criada`, `ordem.cancelada` |
 
 Não há acesso cruzado a banco. Toda integração é por eventos; consultas HTTP são
 somente leitura/administração local de cada serviço.
@@ -36,9 +50,12 @@ flowchart TB
     A[AuthModule] --> S[OrdensService]
     C[OrdensController] --> S
     S --> R[OrdensRepository]
-    S --> P[OrdensEventPublisher]
+    S --> O1[OutboxService]
+    S --> AU1[AuditService]
     EC[EstoqueEventConsumer] --> S
     JOB[ReconciliaNaoAlocadasJob] --> S
+    O1 --> OP1[OutboxPublisherJob]
+    OP1 --> EP1[EventPublisher]
     MET[OrdensMetricsJob] --> S
   end
 
@@ -49,15 +66,22 @@ flowchart TB
     XC[OrdemServicoCanceladaConsumer] --> ESVC
     EXP[ReservaExpiradaJob] --> ESVC
     ESVC --> REP[Repositórios]
-    ESVC --> PUB[EventPublisher]
+    ESVC --> O2[OutboxService]
+    ESVC --> AU2[AuditService]
+    O2 --> OP2[OutboxPublisherJob]
+    OP2 --> EP2[EventPublisher]
   end
 
   subgraph SH[@trackland/shared]
     CFG[Config]
-    MSG[Messaging + Idempotency]
-    AUTH[JWT]
+    MSG[Messaging + Idempotência]
+    OUT[Outbox]
+    AUD[Auditoria]
+    AUTH[JWT + RBAC]
+    COR[Correlação]
+    TRC[OpenTelemetry]
     HL[Health]
-    MT[Metrics]
+    MT[Metrics + filas]
     RL[Rate limit]
   end
 

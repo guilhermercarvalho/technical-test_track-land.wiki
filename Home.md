@@ -13,6 +13,7 @@ Prometheus/Grafana, k6, OpenAPI, CI/CD e Testcontainers.
 | --- | --- |
 | [Guia do Avaliador](Guia-do-Avaliador) | Cada requisito com comando, evidência e arquivo |
 | [Fluxo Completo](Fluxo-Completo) | Explicação íntegra do ciclo de vida da OS |
+| [Mapa do Código](Mapa-do-Codigo) | Navegação por arquivos, request, evento e banco |
 | [Arquitetura](Arquitetura) | Componentes, fronteiras, sequências e dados |
 | [Eventos](Eventos) | Topologia, envelope, idempotência, DLQ, reconciliação |
 | [API](API) | Endpoints, exemplos e códigos de erro |
@@ -26,7 +27,8 @@ Prometheus/Grafana, k6, OpenAPI, CI/CD e Testcontainers.
 | [Decisões](Decisoes) | ADRs e trade-offs |
 | [Diagnóstico](Diagnostico) | Problemas encontrados e correções |
 | [Contribuindo](Contribuindo) | Fluxo de contribuição |
-| [Changelog](Changelog) | Versão 0.1.0 |
+| [Visão Geral](Visao-Geral) | README completo, requisitos e comandos |
+| [Changelog](Changelog) | Versão 0.2.0 |
 | [Índice](Indice) | Índice da documentação por perfil |
 
 ## Fluxo em uma frase
@@ -51,8 +53,9 @@ cancelamento libera reservas; reservas expiradas devolvem a OS para `PENDENTE`.
 
 ## Qualidade e operação
 
-- **CI:** lint, build, unitários, integração com Testcontainers, build Docker.
+- **CI:** lint, build, unitários, integração com Testcontainers, Pact e build Docker.
 - **E2E:** stack completa + k6 (manual/agendado).
+- **Performance:** gate noturno de p95/erro/checks.
 - **CD:** imagens no GHCR e release em tags `v*`.
 - **SLO:** latência p95, taxa de erro e disponibilidade com alertas.
 - **Outbox:** eventos atômicos ao commit, retry/backoff e DLQ.

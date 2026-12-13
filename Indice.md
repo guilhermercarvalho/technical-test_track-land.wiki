@@ -1,55 +1,50 @@
-# Documentação — Track Land
+# Índice da documentação
 
-Este diretório concentra a documentação direcionada do projeto. O
-[`README.md`](Visao-Geral) da raiz é a visão geral; aqui estão os guias
-operacionais, decisões e explicações detalhadas.
+Mapa de leitura da wiki e dos documentos do repositório.
 
-## Comece por aqui
+## Por perfil
 
-| Perfil | Documento |
+| Perfil | Página |
 | --- | --- |
-| **Avaliador / recrutador** | [Guia do Avaliador](https://github.com/guilhermercarvalho/technical-test_track-land/wiki/Guia-do-Avaliador) — mapa requisito → evidência → comando |
-| **Quem quer rodar em dev** | [`DESENVOLVIMENTO.md`](Desenvolvimento) |
-| **Quem quer rodar em produção** | [`PRODUCAO.md`](Producao) |
-| **Quem quer entender o funcionamento** | [`ARQUITETURA.md`](Arquitetura) e [`EVENTOS.md`](Eventos) |
-| **Quem vai monitorar** | [`MONITORAMENTO.md`](Monitoramento) |
-| **Quem vai consumir a API** | [`API.md`](API) e Swagger `/docs` |
-| **Quem vai testar** | [`TESTES.md`](Testes) |
-| **Quem vai operar / incidentes** | [`OPERACAO.md`](Operacao) |
-| **Quem vai contribuir** | [`../CONTRIBUTING.md`](Contribuindo) |
-| **Segurança** | [`SEGURANCA.md`](Seguranca) |
-| **Decisões de arquitetura** | [`DECISOES.md`](Decisoes) |
-| **Diagnóstico do refactor** | [`DIAGNOSTICO.md`](Diagnostico) |
-| **Wiki (ponto de entrada)** | [Home](https://github.com/guilhermercarvalho/technical-test_track-land/wiki) |
+| **Avaliador / recrutador** | [Guia do Avaliador](Guia-do-Avaliador) — requisito → evidência → comando |
+| **Entender o projeto** | [Visão Geral](Visao-Geral), [Fluxo Completo](Fluxo-Completo), [Arquitetura](Arquitetura) |
+| **Consumir a API** | [API](API) e Swagger `/docs` |
+| **Rodar em dev** | [Desenvolvimento](Desenvolvimento) |
+| **Rodar em produção** | [Produção](Producao) |
+| **Monitorar** | [Monitoramento](Monitoramento) |
+| **Testar** | [Testes](Testes) |
+| **Operar / incidentes** | [Operação](Operacao) |
+| **Contribuir** | [Contribuindo](Contribuindo) |
+| **Segurança** | [Segurança](Seguranca) |
+| **Decisões** | [Decisões](Decisoes) |
+| **Histórico de problemas** | [Diagnóstico](Diagnostico) |
+| **Navegar no código** | [Mapa do Código](Mapa-do-Codigo) |
 
-## Mapa da documentação
+## Documentos do repositório
 
 ```
-README.md (raiz)
-└── docs/
-    ├── README.md                 ← este índice
-    ├── ARQUITETURA.md            ← componentes, fronteiras, sequências
-    ├── API.md                    ← endpoints, exemplos e erros
-    ├── EVENTOS.md                ← contratos, topologia, resiliência
-    ├── DESENVOLVIMENTO.md        ← dev local, migrations, debug
-    ├── PRODUCAO.md               ← deploy, segredos, upgrade, backup
-    ├── MONITORAMENTO.md          ← Grafana/Prometheus, métricas, alertas
-    ├── TESTES.md                 ← unit, Testcontainers, e2e, k6
-    ├── CI-CD.md                  ← workflows, GHCR, release, deploy
-    ├── OPERACAO.md               ← runbook e troubleshooting
-    ├── SEGURANCA.md              ← controles e checklist
-    ├── DECISOES.md               ← ADRs
-    └── DIAGNOSTICO.md            ← problemas encontrados e correções
+README.md                  visão geral
+CONTRIBUTING.md            fluxo de contribuição
+CHANGELOG.md               versão atual
 
-Wiki (repositório separado): https://github.com/guilhermercarvalho/technical-test_track-land/wiki
+docs/
+  ARQUITETURA.md           componentes, fronteiras, sequências
+  API.md                   endpoints, exemplos e erros
+  EVENTOS.md               topologia, outbox, idempotência, DLQ
+  DESENVOLVIMENTO.md       dev local, migrations, debug
+  PRODUCAO.md              deploy single-host, secrets, backup
+  MONITORAMENTO.md         métricas, logs, traces, SLO e alertas
+  TESTES.md                unit, Testcontainers, Pact, E2E, k6
+  CI-CD.md                 workflows, GHCR, release
+  OPERACAO.md              runbook e troubleshooting
+  SEGURANCA.md             controles e checklist
+  DECISOES.md              ADRs
+  DIAGNOSTICO.md           histórico do refactor
 ```
 
 ## Documentação viva
 
-- A API expõe **OpenAPI/Swagger** em `/docs` e `/docs-json` em cada serviço.
-- Os diagramas usam [Mermaid](https://mermaid.js.org/) e são renderizados no
-  GitHub.
-- Commands e URLs são validados no CI (lint, build, testes, compose config).
-- A **wiki** é mantida no repositório
-  `technical-test_track-land.wiki` e publicada em
-  https://github.com/guilhermercarvalho/technical-test_track-land/wiki.
+- OpenAPI/Swagger em `/docs` e `/docs-json` em cada serviço.
+- Diagramas em Mermaid onde faz sentido.
+- Comandos e URLs validados no CI (lint, build, testes, compose, alertas).
+- Código: https://github.com/guilhermercarvalho/technical-test_track-land

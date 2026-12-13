@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Guia do Avaliador](Guia-do-Avaliador)
 - [Fluxo Completo](Fluxo-Completo)
+- [Mapa do Código](Mapa-do-Codigo)
 - [Índice](Indice)
 
 ### Arquitetura
