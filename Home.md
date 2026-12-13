@@ -28,7 +28,7 @@ Prometheus/Grafana, k6, OpenAPI, CI/CD e Testcontainers.
 | [Diagnóstico](Diagnostico) | Problemas encontrados e correções |
 | [Contribuindo](Contribuindo) | Fluxo de contribuição |
 | [Visão Geral](Visao-Geral) | README completo, requisitos e comandos |
-| [Changelog](Changelog) | Versão 0.2.0 |
+| [Changelog](Changelog) | Versão 0.2.1 |
 | [Índice](Indice) | Índice da documentação por perfil |
 
 ## Fluxo em uma frase
