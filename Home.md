@@ -1,36 +1,67 @@
-# Bem‑vindo ao projeto de demonstração para a vaga FullStack Pleno (Track Land)
+# Track Land — Wiki
 
-**Repositório:** [technical-test_track-land](https://github.com/guilhermercarvalho/technical-test_track-land)
+Wiki oficial do teste técnico **Track Land**: microsserviços NestJS para
+ordens de serviço e estoque, com RabbitMQ, PostgreSQL, Redis, Docker,
+Prometheus/Grafana, k6, OpenAPI, CI/CD e Testcontainers.
 
-> ⏩ **Quer ver logo o resultado da avaliação?**
-> Vá direto para [Avaliação do Candidato](Avaliacao-do-Candidato).
+> **Repositório de código:**
+> https://github.com/guilhermercarvalho/technical-test_track-land
 
-## 🔭 Motivação
-Simular uma entrevista técnica real utilizando o domínio de negócio da Track Land – monitoramento veicular e telemetria. A partir de uma conversa aprofundada, modelei e implementei um microsserviço de **Ordens de Serviço** que se comunica assíncronamente com um serviço de estoque de ativos, aplicando princípios **SOLID**, **Clean Architecture** e **Domain‑Driven Design**.
+## Comece por aqui
 
-## 🎯 Objetivos
-- Demonstrar habilidades práticas com TypeScript, NestJS, RabbitMQ, PostgreSQL, Redis, OpenTelemetry e AWS.
-- Construir um serviço resiliente capaz de lidar com alta concorrência (alvo de testes de carga com k6).
-- Documentar todo o processo de forma spec‑driven, com avaliação crítica e correções.
-- Servir como portfólio para a vaga FullStack, mostrando além do código, a forma de pensar e resolver problemas.
+| Página | Conteúdo |
+| --- | --- |
+| [Guia do Avaliador](Guia-do-Avaliador) | Cada requisito com comando, evidência e arquivo |
+| [Fluxo Completo](Fluxo-Completo) | Explicação íntegra do ciclo de vida da OS |
+| [Arquitetura](Arquitetura) | Componentes, fronteiras, sequências e dados |
+| [Eventos](Eventos) | Topologia, envelope, idempotência, DLQ, reconciliação |
+| [API](API) | Endpoints, exemplos e códigos de erro |
+| [Desenvolvimento](Desenvolvimento) | Rodar em dev, migrations, debug |
+| [Produção](Producao) | Rodar em produção single-host, secrets, backup |
+| [Monitoramento](Monitoramento) | Prometheus, Grafana, alertas, métricas |
+| [Testes](Testes) | Unitários, Testcontainers, E2E e k6 |
+| [CI/CD](CI-CD) | Workflows, GHCR, release e deploy |
+| [Operação](Operacao) | Runbook, troubleshooting, DLQ, banco |
+| [Segurança](Seguranca) | Controles e checklist de produção |
+| [Decisões](Decisoes) | ADRs e trade-offs |
+| [Diagnóstico](Diagnostico) | Problemas encontrados e correções |
+| [Contribuindo](Contribuindo) | Fluxo de contribuição |
+| [Changelog](Changelog) | Versão 0.1.0 |
+| [Índice](Indice) | Índice da documentação por perfil |
 
-## 📦 O que foi desenvolvido
-- **Microsserviço `ms-ordem-servico`** completo em NestJS (TypeScript) com:
-  - Domínio rico (value objects, eventos, idempotência).
-  - API REST segura (JWT, rate‑limit, Helmet, CORS).
-  - Mensageria resiliente com RabbitMQ: padrão Outbox transacional, DLQ, retry com `x-death`.
-  - Observabilidade: tracing (OpenTelemetry + Jaeger), logs estruturados (Pino) e métricas Prometheus.
-  - Testes unitários, de integração, e2e e de contrato (Pact).
-- **Infraestrutura local** com Docker Compose (PostgreSQL, RabbitMQ, Redis, Jaeger, Prometheus, Grafana).
-- **Testes de carga** com k6 que expuseram gargalos reais.
+## Fluxo em uma frase
 
-## 🟢 Status atual (maio/2026)
-- ✅ Arquitetura Clean Architecture implementada.
-- ✅ Módulos core funcionando (criação de OS, decisão de pendência).
-- ✅ Segurança e observabilidade operacionais.
-- ⚠️ **Fluxo assíncrono não finaliza** – as OS criadas não mudam de estado nos testes de carga k6. A investigação está em andamento (issue documentada).
-- ❌ **Front‑end Vue 3 + Vuetify 3** ainda não implementado (planejamento completo existe no Grupo 9).
+`POST /v1/ordens` → `ordem.criada` → reserva atômica no estoque →
+`estoque.reservado`/`estoque.indisponivel` → OS `ALOCADA`/`PENDENTE`;
+cancelamento libera reservas; reservas expiradas devolvem a OS para `PENDENTE`.
 
-> As páginas da Wiki detalham cada um dos **9 grupos de especificações** que guiaram a implementação, permitindo que qualquer pessoa entenda o que foi feito, o que está pendente e as decisões tomadas.
+## Serviços
 
-**Próximo ⏭️:** [Motivação da Proposta](Motivacao-da-Proposta)
+| Serviço | Porta | Banco | Responsabilidade |
+| --- | --- | --- | --- |
+| `ms-ordem-servico` | 3000 | `ms_ordem_servico_db` | Auth, OS, máquina de estados, outbox, reconciliação |
+| `ms-estoque` | 3001 | `ms_estoque_db` | Dispositivos, perfis, reservas, expiração |
+| Prometheus | 9090 | — | Scrape, SLOs e alertas |
+| Alertmanager | 9093 | — | Notificações de alertas |
+| Grafana | 3002 | — | Dashboards em tempo real |
+| Loki | 3100 | — | Agregação de logs |
+| Tempo | 3200 | — | Backend de traces OTel |
+| OTel Collector | 4318 | — | Recebe traces dos serviços |
+| RabbitMQ | 15672 | — | Management UI |
+
+## Qualidade e operação
+
+- **CI:** lint, build, unitários, integração com Testcontainers, build Docker.
+- **E2E:** stack completa + k6 (manual/agendado).
+- **CD:** imagens no GHCR e release em tags `v*`.
+- **SLO:** latência p95, taxa de erro e disponibilidade com alertas.
+- **Outbox:** eventos atômicos ao commit, retry/backoff e DLQ.
+- **RBAC/refresh/auditoria:** escopo por cliente, rotação de tokens e trilha.
+- **Segurança:** JWT, RBAC, rate limit, auditoria, secrets e headers.
+
+## Páginas antigas
+
+As páginas `Avaliacao-do-Candidato`, `Motivacao-da-Proposta`,
+`Perguntas-para-Entrevista`, `Roadmap`, `Arquitetura-e-Tecnologias` e os
+arquivos em `spec/` pertencem a versões anteriores do projeto e permanecem como
+histórico. O conteúdo atual é o das páginas acima.
