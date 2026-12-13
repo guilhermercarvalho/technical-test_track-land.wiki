@@ -1,5 +1,10 @@
 # Diagnóstico do projeto (antes do refactor)
 
+> **Status:** este documento é histórico. As evoluções posteriores — outbox,
+> OTel/Loki/Tempo, RBAC/refresh/auditoria, `/v1`/paginação/Idempotency-Key,
+> Testcontainers/Pact e SLO/Alertmanager — estão implementadas na versão 0.2.0
+> (ver [`../CHANGELOG.md`](Changelog)).
+
 Este documento registra os problemas encontrados na revisão, a evidência de
 cada um e o que foi alterado.
 
